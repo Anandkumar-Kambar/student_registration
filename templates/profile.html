@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Student Profile - Student Registration System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="page-header">
+        <h1 class="page-title">Student Profile</h1>
+        <p class="page-subtitle">View student information and details</p>
+    </div>
+
+    <div class="form-section" style="max-width: 900px;">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <p class="form-value">{{ student.fullname }}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">USN</label>
+                    <p class="form-value">{{ student.usn }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Department</label>
+                    <p class="form-value">{{ student.department }}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Year/Semester</label>
+                    <p class="form-value">Semester {{ student.semester }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Date of Birth</label>
+                    <p class="form-value">{{ student.dob }}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Gender</label>
+                    <p class="form-value">{{ student.gender }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <p class="form-value">{{ student.email }}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Mobile Number</label>
+                    <p class="form-value">{{ student.mobile }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    <p class="form-value">{{ student.category }}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <span class="badge badge-success">{{ student.status or 'Active' }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <p class="form-value">{{ student.address }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="mb-3">
+                    <label class="form-label">Registered Date</label>
+                    <p class="form-value">{{ student.created_at }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <a href="{{ url_for('edit', sid=student.id) }}" class="btn btn-save">
+                <i class="fas fa-edit me-2"></i>Edit Profile
+            </a>
+            <a href="{{ url_for('dashboard') if 'user_id' in session else url_for('admin_dashboard') }}" class="btn btn-reset">
+                <i class="fas fa-arrow-left me-2"></i>Back
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.form-value {
+    padding: 0.75rem;
+    background-color: #f5f7fa;
+    border-radius: 6px;
+    margin: 0;
+}
+</style>
+{% endblock %}
